@@ -19,9 +19,21 @@
 -- ON co.channel_id = c.channel_id
 
 -- join across 3+ tables
-SELECT v.title video, coalesce(c.handle, '(channel deleted)') as commenter, co.body as comment
+SELECT co.comment_id,
+  v.title video, 
+  uploader.handle AS uploader,
+  coalesce(c.handle, '(channel deleted)') as commenter, 
+  co.body AS comment, 
+  parent.body AS parent_comment,
+  parent_channel.handle AS parent_commenter
 FROM comments co
 LEFT JOIN channels c
   ON co.channel_id = c.channel_id
 JOIN videos v
   ON v.video_id = co.video_id
+JOIN channels uploader
+  ON v.channel_id = uploader.channel_id
+LEFT JOIN comments parent
+  ON co.reply_to = parent.comment_id
+LEFT JOIN channels parent_channel
+  on parent.channel_id = parent_channel.channel_id

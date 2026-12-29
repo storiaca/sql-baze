@@ -21,4 +21,5 @@
 -- SEE DDL for join across 3+ tables
 -- Let's use it as a view now:
 
-SELECT * FROM comment_tread;
+SELECT * FROM comment_threads
+WHERE comment_id = 195;
